@@ -1,0 +1,61 @@
+import random
+
+quotes = [
+    "البداية البسيطة هي سر الإنجازات العظيمة.",
+    "كل سطر كود تكتبه اليوم يقربك من هدفك.",
+    "ركز على التقدم، وليس الكمال.",
+    "أفكارك تستحق أن ترى النور!"
+]
+
+tasks = []
+
+def show_menu():
+    print("\n" + "="*30)
+    print("✨ مرحباً بك في تطبيق Lumio ✨")
+    print("="*30)
+    print("1. إضافة فكرة أو مهمة جديدة")
+    print("2. عرض جميع الأفكار والمهام")
+    print("3. حذف مهمة مكتملة")
+    print("4. الحصول على جرعة إلهام 💡")
+    print("5. خروج")
+
+while True:
+    show_menu()
+    choice = input("\nاختر رقماً (1-5): ")
+
+    if choice == '1':
+        task = input("اكتب فكرتك أو مهمتك: ")
+        tasks.append(task)
+        print("✅ تم الحفظ بنجاح!")
+
+    elif choice == '2':
+        print("\n📋 قائمة أفكارك ومهامك:")
+        if not tasks:
+            print("القائمة فارغة حالياً.")
+        else:
+            for index, task in enumerate(tasks, start=1):
+                print(f"{index}. {task}")
+
+    elif choice == '3':
+        if not tasks:
+            print("لا يوجد شيء لحذفه.")
+        else:
+            for index, task in enumerate(tasks, start=1):
+                print(f"{index}. {task}")
+            try:
+                num = int(input("أدخل رقم المهمة لحذفها: "))
+                removed = tasks.pop(num - 1)
+                print(f"🗑️ تم حذف: {removed}")
+            except (ValueError, IndexError):
+                print("❌ رقم غير صحيح!")
+
+    elif choice == '4':
+        print(f"\n💡 إلهام اليوم: {random.choice(quotes)}")
+
+    elif choice == '5':
+        print("إلى اللقاء! واصل الإبداع 👋")
+        break
+
+    else:
+        print("⚠️ خيار غير صحيح، حاول مرة أخرى.")
+        
